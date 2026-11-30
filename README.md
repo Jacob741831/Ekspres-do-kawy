@@ -37,7 +37,7 @@ mermaid
 
 ```mermaid
 flowchart TD
-    A([START]) --> B[IDLE<br/>Uruchomienie ekspresu]
+    A[IDLE<br/>Uruchomienie ekspresu]
     B --> C[MENU<br/>Wyświetlenie menu]
 
     C -->|1| D[KAWA_CZARNA]
