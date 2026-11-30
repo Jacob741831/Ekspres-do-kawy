@@ -40,17 +40,17 @@ flowchart TD
     A[IDLE<br/>Uruchomienie ekspresu]
     A --> B[MENU<br/>Wyświetlenie menu]
 
-    B -->|1| D[KAWA_CZARNA]
-    B -->|2| E[KAWA_MLECZNA]
-    B -->|3| F[ESPRESSO]
-    B -->|4| G[CZYSZCZENIE]
-    B -->|5| H[UZUPEŁNIANIE]
-    B -->|6| I[POKAZ_STAN]
-    B -->|7| J[WYLACZ]
+    B -->|1 - Kawa czarna| D[KAWA_CZARNA]
+    B -->|2 - Kawa z mlekiem| E[KAWA_MLECZNA]
+    B -->|3 - Espresso| F[ESPRESSO]
+    B -->|4 - Czyszczenie| G[CZYSZCZENIE]
+    B -->|5 - Uzupełnianie| H[UZUPEŁNIANIE]
+    B -->|6 - Stan składników| I[POKAZ_STAN]
+    B -->|7 - Wyłączenie| J[WYLACZ]
 
-    C --> K{Czy są składniki?}
-    D --> K
+    D --> K{Czy są składniki?}
     E --> K
+    F --> K
 
     K -->|Tak| L[Przygotowanie kawy]
     K -->|Nie| M[Wyświetlenie brakujących składników]
@@ -58,9 +58,10 @@ flowchart TD
     L --> B
     M --> B
 
-    G --> N{Czy jest woda?}
+    G --> N{Czy jest wystarczająco wody?}
     N -->|Tak| O[Czyszczenie zakończone]
     N -->|Nie| P[Informacja o braku wody]
+
     O --> B
     P --> B
 
