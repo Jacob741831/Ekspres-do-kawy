@@ -1,12 +1,8 @@
-
 #include <iostream>
 #include <limits>
 
 using namespace std;
 
-// ==========================================
-// STANY EKSPRESU
-// ==========================================
 
 enum StanEkspresu
 {
@@ -16,14 +12,10 @@ enum StanEkspresu
     KAWA_MLECZNA,       // Przygotowanie kawy z mlekiem
     ESPRESSO,           // Przygotowanie espresso
     CZYSZCZENIE,        // Czyszczenie ekspresu
-    UZUPEŁNIANIE,       // Uzupelnianie skladnikow
+    UZUPELNIANIE,       // Uzupelnianie skladnikow
     POKAZ_STAN,         // Wyswietlanie ilosci skladnikow
     WYLACZ              // Zakonczenie pracy ekspresu
 };
-
-// ==========================================
-// ZASOBY EKSPRESU
-// ==========================================
 
 struct Zasoby
 {
@@ -32,16 +24,12 @@ struct Zasoby
     int kawa = 100;     // Aktualna ilosc kawy
 };
 
-// ==========================================
-// FUNKCJE MENU
-// ==========================================
-
 // Wyswietla menu i zwraca numer wybranej opcji
 int Menu()
 {
     int wybor;
 
-    cout << "\n========== EKSPRES DO KAWY ==========" << endl;
+    cout << "\nEKSPRES DO KAWY" << endl;
     cout << "1. Kawa czarna" << endl;
     cout << "2. Kawa z mlekiem" << endl;
     cout << "3. Espresso" << endl;
@@ -49,7 +37,7 @@ int Menu()
     cout << "5. Uzupelnianie skladnikow" << endl;
     cout << "6. Sprawdz stan skladnikow" << endl;
     cout << "7. Wylacz ekspres" << endl;
-    cout << "=====================================" << endl;
+    cout << endl;
 
     cout << "Wybierz opcje: ";
     cin >> wybor;
@@ -75,7 +63,7 @@ StanEkspresu WybierzStan(int wybor)
             return CZYSZCZENIE;
 
         case 5:
-            return UZUPEŁNIANIE;
+            return UZUPELNIANIE;
 
         case 6:
             return POKAZ_STAN;
@@ -88,10 +76,6 @@ StanEkspresu WybierzStan(int wybor)
             return MENU;
     }
 }
-
-// ==========================================
-// FUNKCJE PRZYGOTOWYWANIA KAWY
-// ==========================================
 
 // Przygotowuje kawe czarna i zmniejsza ilosc kawy oraz wody
 void CzarnaKawa(Zasoby& zasoby)
@@ -165,19 +149,12 @@ void Espresso(Zasoby& zasoby)
     }
 }
 
-// ==========================================
-// POZOSTALE FUNKCJE EKSPRESU
-// ==========================================
-
 // Czysci ekspres, zuzywajac 10 jednostek wody
 void Czyszczenie(Zasoby& zasoby)
 {
     if(zasoby.woda >= 10)
     {
         zasoby.woda -= 10;
-
-        cout << "\nRozpoczynam czyszczenie..." << endl;
-        cout << "Plukanie ukladu..." << endl;
         cout << "Ekspres zostal wyczyszczony!" << endl;
     }
     else
@@ -225,16 +202,12 @@ void Uzupelnij(Zasoby& zasoby)
 // Wyswietla aktualna ilosc wody, mleka i kawy
 void PokazStan(Zasoby zasoby)
 {
-    cout << "\n========== STAN EKSPRESU ==========" << endl;
+    cout << "\nSTAN EKSPRESU" << endl;
     cout << "Woda:  " << zasoby.woda << "/100" << endl;
     cout << "Mleko: " << zasoby.mleko << "/100" << endl;
     cout << "Kawa:  " << zasoby.kawa << "/100" << endl;
-    cout << "===================================" << endl;
+    cout << endl;
 }
-
-// ==========================================
-// OBSLUGA STANOW EKSPRESU
-// ==========================================
 
 // Wykonuje czynnosci przypisane do aktualnego stanu
 // Zwraca stan, do ktorego ekspres ma przejsc nastepnie
@@ -271,7 +244,7 @@ StanEkspresu ObsluzStan(StanEkspresu stan, Zasoby& zasoby)
             Czyszczenie(zasoby);
             return MENU;
 
-        case UZUPEŁNIANIE:
+        case UZUPELNIANIE:
 
             Uzupelnij(zasoby);
             return MENU;
@@ -291,10 +264,7 @@ StanEkspresu ObsluzStan(StanEkspresu stan, Zasoby& zasoby)
     return WYLACZ;
 }
 
-// ==========================================
-// FUNKCJA GLOWNA
-// ==========================================
-
+// funkcja main
 int main()
 {
     Zasoby zasoby;
