@@ -38,34 +38,34 @@ mermaid
 ```mermaid
 flowchart TD
     A[IDLE<br/>Uruchomienie ekspresu]
-    B --> C[MENU<br/>Wyświetlenie menu]
+    A --> B[MENU<br/>Wyświetlenie menu]
 
-    C -->|1| D[KAWA_CZARNA]
-    C -->|2| E[KAWA_MLECZNA]
-    C -->|3| F[ESPRESSO]
-    C -->|4| G[CZYSZCZENIE]
-    C -->|5| H[UZUPEŁNIANIE]
-    C -->|6| I[POKAZ_STAN]
-    C -->|7| J[WYLACZ]
+    B -->|1| D[KAWA_CZARNA]
+    B -->|2| E[KAWA_MLECZNA]
+    B -->|3| F[ESPRESSO]
+    B -->|4| G[CZYSZCZENIE]
+    B -->|5| H[UZUPEŁNIANIE]
+    B -->|6| I[POKAZ_STAN]
+    B -->|7| J[WYLACZ]
 
-    D --> K{Czy są składniki?}
+    C --> K{Czy są składniki?}
+    D --> K
     E --> K
-    F --> K
 
     K -->|Tak| L[Przygotowanie kawy]
     K -->|Nie| M[Wyświetlenie brakujących składników]
 
-    L --> C
-    M --> C
+    L --> B
+    M --> B
 
     G --> N{Czy jest woda?}
     N -->|Tak| O[Czyszczenie zakończone]
     N -->|Nie| P[Informacja o braku wody]
-    O --> C
-    P --> C
+    O --> B
+    P --> B
 
-    H --> C
-    I --> C
+    H --> B
+    I --> B
 
     J --> Q([KONIEC])
 ```
